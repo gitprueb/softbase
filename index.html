@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOFTBASE | Gestión Documental y Servicios Tecnológicos</title>
+  <meta name="description" content="SOFTBASE: Empresa de software especializada en Gestión Documental. DocuManager Elite: almacenar, clasificar, buscar, controlar versiones, permisos por usuario, firma digital y reportes." />
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a33;
+      --muted:#98a2b3;
+      --text:#e6e9ef;
+      --brand:#6ee7ff;
+      --brand2:#a78bfa;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --danger:#fb7185;
+      --line:rgba(255,255,255,.09);
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius:18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(110,231,255,.18), transparent 55%),
+        radial-gradient(900px 500px at 95% 10%, rgba(167,139,250,.18), transparent 55%),
+        radial-gradient(900px 700px at 40% 120%, rgba(52,211,153,.10), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(11,18,32,.72);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .brand i{color:var(--brand)}
+    .links{
+      display:flex; gap:14px; flex-wrap:wrap;
+      font-weight:600; font-size:14px;
+      color:rgba(230,233,239,.88);
+    }
+    .links a{
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+    .links a:hover{border-color:var(--line); background:rgba(255,255,255,.03)}
+    .cta{display:flex; gap:10px; align-items:center;}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      transition:.18s transform ease, .18s background ease, .18s border-color ease;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16)}
+    .btn.primary{
+      border-color:transparent;
+      background:linear-gradient(135deg, rgba(110,231,255,.95), rgba(167,139,250,.95));
+      color:#0b1220;
+    }
+    .btn.primary:hover{filter:saturate(1.05); transform:translateY(-1px)}
+    .hero{padding:52px 0 28px;}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.3fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .heroGrid{grid-template-columns: 1fr;} }
+    .heroCard{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+      padding:22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:rgba(230,233,239,.9);
+      font-size:12px;
+      font-weight:700;
+      background:rgba(255,255,255,.03);
+    }
+    .tag i{color:var(--ok)}
+    h1{
+      margin:12px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.08;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:rgba(230,233,239,.82);
+      font-size:16px;
+      max-width:62ch;
+    }
+    .bullets{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:10px; margin-top:14px;
+    }
+    @media (max-width: 520px){ .bullets{grid-template-columns:1fr;} }
+    .pill{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background:rgba(248, 7, 7, 0.02);
+      display:flex; gap:10px; align-items:flex-start;
+      color:rgba(230,233,239,.9);
+      font-weight:600;
+      font-size:13px;
+    }
+    .pill i{margin-top:2px; color:var(--brand)}
+    .asideBox{display:flex; flex-direction:column; gap:12px;}
+    .stat{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(54, 40, 255, 0.02);
+      padding:16px;
+    }
+    .stat .k{
+      color:rgba(230,233,239,.75);
+      font-weight:700;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.8px;
+    }
+    .stat .v{font-size:22px; font-weight:800; margin-top:4px;}
+    .stat .d{margin-top:8px; color:rgba(230,233,239,.78); font-size:13px;}
+    section{padding:26px 0;}
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
+      margin-bottom:12px;
+    }
+    h2{margin:0; font-size:22px; letter-spacing:-.2px;}
+    .hint{color:rgba(230,233,239,.7); font-size:13px; max-width:60ch;}
+    .grid3{
+      display:grid; grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 920px){ .grid3{grid-template-columns:1fr;} }
+    .card{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(54, 53, 53, 0.02);
+      padding:16px;
+    }
+    .cardTitle{
+      display:flex; gap:10px; align-items:center;
+      font-weight:800;
+      margin:0 0 8px;
+    }
+    .cardTitle i{color:var(--brand2)}
+    .small{color:rgba(230,233,239,.78); font-size:13px; margin:0;}
+    .list{
+      margin:10px 0 0; padding:0; list-style:none;
+      display:grid; gap:8px;
+      color:rgba(230,233,239,.82);
+      font-size:13px;
+      font-weight:600;
+    }
+    .list li{display:flex; gap:10px;}
+    .list i{color:var(--ok); margin-top:2px;}
+    /* Arquitectura */
+    .flow{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.02);
+      padding:16px;
+      overflow:auto;
+    }
+    .flowRow{
+      min-width:900px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .node{
+      flex:1;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px 14px;
+      background:rgba(16,26,51,.45);
+      position:relative;
+    }
+    .node .t{
+      font-weight:900;
+      display:flex; gap:10px; align-items:center;
+      margin-bottom:6px;
+    }
+    .node .t i{color:var(--brand)}
+    .node .p{margin:0; color:rgba(230,233,239,.78); font-size:12.5px; font-weight:600;}
+    .arrow{
+      width:46px; height:46px;
+      display:grid; place-items:center;
+      color:rgba(133, 134, 138, 0.75);
+    }
+    .arrow i{font-size:18px;}
+    /* Organigrama */
+    .org{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.02);
+      padding:16px;
+    }
+    .orgTop{
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom:14px;
+    }
+    .orgTop .boss{
+      width:min(560px, 100%);
+      text-align:center;
+      border:1px solid rgba(0, 213, 255, 0.25);
+      background:linear-gradient(135deg, rgba(156, 236, 252, 0.12), rgba(167,139,250,.12));
+      border-radius:18px;
+      padding:14px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.25);
+    }
+    .orgTop .boss .name{font-weight:900; font-size:16px;}
+    .orgTop .boss .role{color:rgba(230,233,239,.8); font-weight:700; font-size:13px; margin-top:4px;}
+    .orgGrid{
+      display:grid; grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 920px){ .orgGrid{grid-template-columns:1fr;} }
+    .person{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:rgba(16,26,51,.35);
+    }
+    .person .head{
+      display:flex; align-items:center; gap:10px; margin-bottom:8px;
+      font-weight:900;
+    }
+    .avatar{
+      width:36px; height:36px; border-radius:12px;
+      display:grid; place-items:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--brand2);
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      color:rgba(230,233,239,.82);
+      font-weight:700;
+      font-size:12px;
+    }
+    .twoCol{
+      display:grid; grid-template-columns: 1.1fr .9fr;
+      gap:12px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .twoCol{grid-template-columns:1fr;} }
+    .map{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:rgba(255,255,255,.02);
+      min-height: 320px;
+    }
+    iframe{width:100%; height:100%; border:0;}
+    .footer{
+      padding:20px 0 40px;
+      border-top:1px solid var(--line);
+      color:rgba(230,233,239,.7);
+      font-size:13px;
+    }
+    .contactForm{
+      display:grid; gap:10px;
+      margin-top:10px;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      color:var(--text);
+      outline:none;
+      font-family:inherit;
+      font-weight:600;
+      font-size:13px;
+    }
+    textarea{min-height:110px; resize:vertical;}
+    .note{font-size:12px; color:rgba(230,233,239,.66); margin:6px 0 0;}
+    .toast{
+      margin-top:8px;
+      display:none;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(52,211,153,.35);
+      background:rgba(52,211,153,.08);
+      color:rgba(230,233,239,.9);
+      font-weight:700;
+      font-size:13px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <i class="fa-solid fa-folder-tree"></i>
+          <span>SOFTBASE</span>
+        </div>
+
+        <div class="links">
+          <a href="#empresa">Empresa</a>
+          <a href="#productos">Producto</a>
+          <a href="#arquitectura">Arquitectura</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#equipo">Puestos</a>
+          <a href="#ubicacion">Ubicación</a>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="#contacto"><i class="fa-solid fa-envelope"></i>Contacto</a>
+          <a class="btn primary" href="#productos"><i class="fa-solid fa-rocket"></i>Ver solución</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="empresa">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="heroCard">
+          <span class="tag"><i class="fa-solid fa-circle-check"></i> Gestión Documental • Software Empresarial</span>
+
+          <h1>SOFTBASE: Gestión Documental empresarial con control, seguridad y firma digital.</h1>
+
+          <p class="sub">
+            En <b>SOFTBASE</b> desarrollamos <b>DocuManager Elite</b>, un sistema web para empresas que permite:
+            <b>almacenar</b> documentos digitales, <b>clasificarlos</b> por categorías, <b>buscar por filtros</b>,
+            <b>controlar versiones</b>, <b>asignar permisos por usuario</b>, <b>firmar digitalmente</b> y
+            <b>generar reportes</b>.
+          </p>
+
+          <div class="bullets">
+            <div class="pill"><i class="fa-solid fa-shield-halved"></i> Seguridad por roles + cifrado</div>
+            <div class="pill"><i class="fa-solid fa-file-signature"></i> Firma digital de documentos</div>
+            <div class="pill"><i class="fa-solid fa-code-branch"></i> Control de versiones y auditoría</div>
+            <div class="pill"><i class="fa-solid fa-cloud-arrow-up"></i> Respaldo automático</div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <a class="btn primary" href="#contacto"><i class="fa-solid fa-calendar-check"></i>Solicitar demo</a>
+            <a class="btn" href="#arquitectura"><i class="fa-solid fa-sitemap"></i>Ver arquitectura</a>
+          </div>
+        </div>
+
+        <div class="asideBox">
+          <div class="stat">
+            <div class="k">Producto principal</div>
+            <div class="v">DocuManager Elite</div>
+            <div class="d">Sistema web para almacenar, clasificar, buscar y administrar documentos empresariales.</div>
+          </div>
+          <div class="stat">
+            <div class="k">Tecnología de datos</div>
+            <div class="v">SQL Server</div>
+            <div class="d">Base de datos con control de acceso por roles y respaldos automáticos.</div>
+          </div>
+          <div class="stat">
+            <div class="k">Arquitectura</div>
+            <div class="v">3 capas</div>
+            <div class="d">Presentación, Lógica de negocio (APIs) y Datos (SQL Server + repositorio).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCTO -->
+  <section id="productos">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Producto de Gestión Empresarial: DocuManager Elite</h2>
+          <p class="hint">Sistema web de gestión documental para empresas (según especificación del proyecto).</p>
+        </div>
+        <span class="badge"><i class="fa-solid fa-box"></i> SOFTBASE</span>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="cardTitle"><i class="fa-solid fa-folder-open"></i> Repositorio documental</div>
+          <p class="small">Almacenamiento centralizado y organizado de documentos digitales.</p>
+          <ul class="list">
+            <li><i class="fa-solid fa-check"></i> Almacenar documentos digitales</li>
+            <li><i class="fa-solid fa-check"></i> Clasificar por categorías</li>
+            <li><i class="fa-solid fa-check"></i> Búsqueda por filtros</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle"><i class="fa-solid fa-code-branch"></i> Versionado y permisos</div>
+          <p class="small">Control de versiones y asignación de permisos por usuario.</p>
+          <ul class="list">
+            <li><i class="fa-solid fa-check"></i> Controlar versiones</li>
+            <li><i class="fa-solid fa-check"></i> Acceso por roles</li>
+            <li><i class="fa-solid fa-check"></i> Seguridad con cifrado</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle"><i class="fa-solid fa-file-signature"></i> Firma digital y reportes</div>
+          <p class="small">Flujos internos con firma y trazabilidad.</p>
+          <ul class="list">
+            <li><i class="fa-solid fa-check"></i> Firmar digitalmente documentos</li>
+            <li><i class="fa-solid fa-check"></i> Generar reportes</li>
+            <li><i class="fa-solid fa-check"></i> Respaldo automático</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARQUITECTURA (3 CAPAS) -->
+  <section id="arquitectura">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Arquitectura de Software (3 Capas) - DocuManager Elite</h2>
+          <p class="hint">Arquitectura en 3 capas: Presentación, Lógica de Negocio y Datos (SQL Server).</p>
+        </div>
+        <span class="badge"><i class="fa-solid fa-layer-group"></i> 3 capas</span>
+      </div>
+
+      <div class="flow">
+        <div class="flowRow" aria-label="Arquitectura 3 capas">
+          <div class="node">
+            <div class="t"><i class="fa-solid fa-display"></i> Capa 1: Presentación (Web)</div>
+            <p class="p">
+              Interfaz donde el usuario carga, consulta y gestiona documentos.
+              Formularios, bandeja de trabajo, búsqueda y reportes.
+            </p>
+          </div>
+
+          <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+          <div class="node">
+            <div class="t"><i class="fa-solid fa-gears"></i> Capa 2: Lógica de Negocio (Backend/API)</div>
+            <p class="p">
+              Reglas del sistema, permisos por roles, auditoría, control de versiones,
+              firma digital y validaciones.
+            </p>
+          </div>
+
+          <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+          <div class="node">
+            <div class="t"><i class="fa-solid fa-database"></i> Capa 3: Datos (SQL Server + Repositorio)</div>
+            <p class="p">
+              Metadatos, usuarios, roles, bitácora y reportes. Respaldo automático y cifrado.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:grid; gap:10px;">
+          <div class="card" style="background:rgba(255,255,255,.015)">
+            <div class="cardTitle"><i class="fa-solid fa-route"></i> Flujo del proceso (Gestión Documental)</div>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> 1) Recepción/carga del documento</li>
+              <li><i class="fa-solid fa-check"></i> 2) Clasificación por categorías + filtros</li>
+              <li><i class="fa-solid fa-check"></i> 3) Control de versiones + permisos por usuario</li>
+              <li><i class="fa-solid fa-check"></i> 4) Firma digital (si aplica)</li>
+              <li><i class="fa-solid fa-check"></i> 5) Reportes + auditoría + resguardo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Servicios Tecnológicos - SOFTBASE</h2>
+          <p class="hint">Servicios adicionales ofrecidos por la empresa según el proyecto.</p>
+        </div>
+        <span class="badge"><i class="fa-solid fa-handshake"></i> Servicios</span>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="cardTitle"><i class="fa-solid fa-code"></i> Desarrollo y aplicaciones</div>
+          <ul class="list">
+            <li><i class="fa-solid fa-check"></i> Desarrollo de software a medida</li>
+            <li><i class="fa-solid fa-check"></i> Desarrollo de aplicaciones web y móviles</li>
+            <li><i class="fa-solid fa-check"></i> Consultoría tecnológica</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle"><i class="fa-solid fa-database"></i> Datos y nube</div>
+          <ul class="list">
+            <li><i class="fa-solid fa-check"></i> Implementación de bases de datos</li>
+            <li><i class="fa-solid fa-check"></i> Migración a la nube</li>
+            <li><i class="fa-solid fa-check"></i> Soporte técnico empresarial</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle"><i class="fa-solid fa-shield-halved"></i> Seguridad</div>
+          <ul class="list">
+            <li><i class="fa-solid fa-check"></i> Auditoría de seguridad informática</li>
+            <li><i class="fa-solid fa-check"></i> Gestión de accesos y permisos</li>
+            <li><i class="fa-solid fa-check"></i> Implementación de cifrado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO / ORGANIGRAMA -->
+  <section id="equipo">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Organigrama Empresarial - SOFTBASE</h2>
+          <p class="hint">Roles y responsabilidades del equipo de desarrollo de DocuManager Elite.</p>
+        </div>
+        <span class="badge"><i class="fa-solid fa-users"></i> Equipo SOFTBASE</span>
+      </div>
+
+      <div class="org">
+        <div class="orgTop">
+          <div class="boss">
+            <div class="name">Josvin Rene Ventura Salguero</div>
+            <div class="role"><i class="fa-solid fa-briefcase"></i> Project Manager</div>
+            <div class="note">
+              Planifica y supervisa proyectos, gestiona tiempos y recursos,
+              coordina al equipo y asegura entregables y calidad.
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <span class="badge"><i class="fa-solid fa-calendar-check"></i> Planificación</span>
+              <span class="badge"><i class="fa-solid fa-people-group"></i> Coordinación</span>
+              <span class="badge"><i class="fa-solid fa-flag-checkered"></i> Entregables</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="orgGrid">
+          <div class="person">
+            <div class="head">
+              <div class="avatar"><i class="fa-solid fa-server"></i></div>
+              <div>
+                <div style="font-weight:900">Ericson Rosendo Florian Chavez</div>
+                <div class="badge"><i class="fa-solid fa-code"></i> Desarrollador Backend</div>
+              </div>
+            </div>
+            <p class="small">
+              Programa la lógica del sistema, integra la base de datos SQL Server y desarrolla APIs.
+              Implementa seguridad por roles y auditoría.
+            </p>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> APIs y lógica de negocio</li>
+              <li><i class="fa-solid fa-check"></i> Integración con SQL Server</li>
+              <li><i class="fa-solid fa-check"></i> Permisos, cifrado y bitácora</li>
+            </ul>
+          </div>
+
+          <div class="person">
+            <div class="head">
+              <div class="avatar"><i class="fa-solid fa-laptop-code"></i></div>
+              <div>
+                <div style="font-weight:900">Ericson Rosendo Florian Chavez</div>
+                <div class="badge"><i class="fa-solid fa-desktop"></i> Desarrollador Frontend</div>
+              </div>
+            </div>
+            <p class="small">
+              Diseña la interfaz web, mejora UX/UI y conecta el portal con las APIs del backend.
+              Se enfoca en usabilidad y consistencia visual.
+            </p>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> Interfaz web y UX/UI</li>
+              <li><i class="fa-solid fa-check"></i> Formularios, búsqueda y reportes</li>
+              <li><i class="fa-solid fa-check"></i> Integración con APIs</li>
+            </ul>
+          </div>
+
+          <div class="person">
+            <div class="head">
+              <div class="avatar"><i class="fa-solid fa-database"></i></div>
+              <div>
+                <div style="font-weight:900">Contratando</div>
+                <div class="badge"><i class="fa-solid fa-database"></i> Administrador de Base de Datos (DBA)</div>
+              </div>
+            </div>
+            <p class="small">Diseña y mantiene bases de datos, optimiza rendimiento y realiza respaldos automáticos.</p>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> Diseño y mantenimiento</li>
+              <li><i class="fa-solid fa-check"></i> Optimización</li>
+              <li><i class="fa-solid fa-check"></i> Respaldos</li>
+            </ul>
+          </div>
+
+          <div class="person">
+            <div class="head">
+              <div class="avatar"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <div style="font-weight:900">Contratando</div>
+                <div class="badge"><i class="fa-solid fa-lock"></i> Especialista en Seguridad Informática</div>
+              </div>
+            </div>
+            <p class="small">Protege la información, implementa cifrado y gestiona permisos y accesos.</p>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> Cifrado</li>
+              <li><i class="fa-solid fa-check"></i> Permisos y accesos</li>
+              <li><i class="fa-solid fa-check"></i> Seguridad</li>
+            </ul>
+          </div>
+
+          <div class="person">
+            <div class="head">
+              <div class="avatar"><i class="fa-solid fa-vial"></i></div>
+              <div>
+                <div style="font-weight:900">Contratando</div>
+                <div class="badge"><i class="fa-solid fa-clipboard-check"></i> Tester / QA</div>
+              </div>
+            </div>
+            <p class="small">Realiza pruebas, detecta errores y garantiza la calidad del software.</p>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> Pruebas</li>
+              <li><i class="fa-solid fa-check"></i> Detección de errores</li>
+              <li><i class="fa-solid fa-check"></i> Calidad</li>
+            </ul>
+          </div>
+
+          <div class="person">
+            <div class="head">
+              <div class="avatar"><i class="fa-solid fa-circle-plus"></i></div>
+              <div>
+                <div style="font-weight:900">Contratando</div>
+                <div class="badge"><i class="fa-solid fa-user-tie"></i> Rol adicional</div>
+              </div>
+            </div>
+            <p class="small">Espacio opcional para otro integrante o rol (Soporte/Implementación).</p>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> Capacitación</li>
+              <li><i class="fa-solid fa-check"></i> Implementación</li>
+              <li><i class="fa-solid fa-check"></i> Soporte</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN + CONTACTO -->
+  <section id="ubicacion">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Ubicación Física</h2>
+          <p class="hint">Ubicación del proyecto (Jutiapa, Guatemala).</p>
+        </div>
+        <span class="badge"><i class="fa-solid fa-location-dot"></i> Jutiapa</span>
+      </div>
+
+      <div class="twoCol">
+        <div class="card">
+          <div class="cardTitle"><i class="fa-solid fa-building"></i> Oficina Principal</div>
+          <p class="small">
+            <b>Dirección:</b> Jutiapa, Guatemala (Oficina/Proyecto académico) <br>
+            <b>Referencia:</b> Cabecera departamental de Jutiapa <br>
+            <b>Horario:</b> Lunes a Viernes, 8:00 am – 5:00 pm <br>
+            <b>Teléfono:</b> +502 0000-0000 <br>
+            <b>Correo:</b> contacto@softbase.com
+          </p>
+
+          <div id="contacto" style="margin-top:14px;">
+            <div class="cardTitle"><i class="fa-solid fa-paper-plane"></i> Contacto</div>
+
+            <form class="contactForm" id="formContacto">
+              <input required name="nombre" placeholder="Nombre completo" />
+              <input required type="email" name="correo" placeholder="Correo electrónico" />
+              <input name="telefono" placeholder="Teléfono (opcional)" />
+              <textarea required name="mensaje" placeholder="Cuéntanos qué necesitas (demo, implementación, soporte, etc.)"></textarea>
+
+              <button class="btn primary" type="submit">
+                <i class="fa-solid fa-envelope-circle-check"></i> Enviar mensaje (demo)
+              </button>
+
+              <div class="toast" id="toastOk">
+                <i class="fa-solid fa-circle-check"></i> Mensaje listo. (Formulario demostrativo)
+              </div>
+
+              <p class="note">
+                Nota: este formulario es demostrativo. Para enviar correos reales usa Formspree/Netlify Forms o un backend.
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <div class="map" aria-label="Mapa">
+          <iframe
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Jutiapa%2C%20Guatemala&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap" style="display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap;">
+      <div>© <span id="year"></span> SOFTBASE — Gestión Documental y Servicios Tecnológicos</div>
+      <div style="display:flex; gap:12px;">
+        <a href="#empresa">Inicio</a>
+        <a href="#productos">Producto</a>
+        <a href="#servicios">Servicios</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, "", id);
+      });
+    });
+
+    const form = document.getElementById('formContacto');
+    const toast = document.getElementById('toastOk');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 4500);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
